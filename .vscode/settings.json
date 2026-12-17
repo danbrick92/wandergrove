@@ -3,5 +3,6 @@
   "python.analysis.extraPaths": [
     "${workspaceFolder}/src/etl/src"
   ], 
-  "python.envFile": "${workspaceFolder}/src/etl/.env"
+  "python.envFile": "${workspaceFolder}/src/etl/.env",
+  "python.terminal.useEnvFile": true
 }
