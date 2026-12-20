@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from hnp.hnp_config import HNPConfig
 from sinas.sinas_config import SinasConfig
+from globi_interactions.globi_interactions_config import GlobiInteractionsConfig
 
 
 ENV_FILE = Path(__file__).parents[4].joinpath(".env")
@@ -42,6 +43,7 @@ class Config(BaseSettings):
     db: DatabaseConfig = DatabaseConfig()
     hnp: HNPConfig = HNPConfig()
     sinas: SinasConfig = SinasConfig()
+    globi_interactions: GlobiInteractionsConfig = GlobiInteractionsConfig()
 
     # model_config = SettingsConfigDict(
     #     env_prefix="MYAPP_", # Looks for MYAPP_DEBUG in shell

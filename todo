@@ -1,3 +1,11 @@
-Download & Load Handler - only support one handler per file - simplifies transform and load functions
-Load Sinas Postgres (use metadata table to determine if there were updates)
-Download handler is weak -> will keep downloading same file, nothing to check for updates or new links, downloads entire file into memory then writes
+1) Update download handler to support:
+- Streaming to a local file (for large downloads)
+- Bypass flag if local file exists
+  
+2) Lot of code duplication -> only thing I customized for single file tabular handler was the config and the models.
+
+3) GloBi - finish and run
+
+4) Update transform and upload functions to later support streaming - lazy load the file and transform as it gets processed
+
+5) How to track schema changes over time and versioning?

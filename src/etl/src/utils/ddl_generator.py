@@ -1,7 +1,7 @@
 import types
 from typing import Union, get_args, get_origin
 
-import patito as pt
+import patito as pt  # type: ignore
 import polars as pl
 
 

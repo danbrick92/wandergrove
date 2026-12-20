@@ -1,7 +1,7 @@
 from typing import Literal
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict
-from patito import Model, Field
+from patito import Model, Field    # type: ignore
 import polars as pl
 from validations.polars import validate_no_blank_strings
 from utils.ddl_generator import model_to_ddl

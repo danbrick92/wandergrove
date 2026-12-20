@@ -54,4 +54,5 @@ test = "pytest -s -vv"
 
 # Run handlers
 sinas = "python -m handler --handler_fqcn sinas.sinas_pipeline_handler.SinasPipelineHandler"
+globi-interactions = "python -m handler --handler_fqcn globi_interactions.globi_interactions_pipeline_handler.GlobiInteractionsPipelineHandler"
 hnp-download = "python -m handler --handler_fqcn hnp.hnp_download_handler.HnpDownloadHandler"
