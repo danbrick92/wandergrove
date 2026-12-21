@@ -9,12 +9,16 @@ from utils.base_handler import BaseHandler
 def parse_args() -> dict[str, Any]:
     parser = ArgumentParser()
     parser.add_argument("--handler_fqcn", type=str, help="fqcn of the handler")
+    parser.add_argument("--force_run", action="store_true", help="fqcn of the handler")
     parsed_args = parser.parse_args()
     return vars(parsed_args)
 
 
-async def handle(handler_fqcn: str) -> None:
-    context = Context.bootstrap()
+async def handle(
+    handler_fqcn: str,
+    force_run: bool = False
+) -> None:
+    context = Context.bootstrap(force_run)
     handler_cls = get_class_fqcn(handler_fqcn, as_instance=False)
 
     if not issubclass(handler_cls, BaseHandler):

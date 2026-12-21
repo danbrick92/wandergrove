@@ -12,8 +12,9 @@ class Context:
     dt: datetime
 
     @classmethod
-    def bootstrap(cls) -> "Context":
+    def bootstrap(cls, force_run: bool) -> "Context":
         config = Config()
+        config.force_run = force_run
         dt = cls._get_datetime()
         return Context(config=config, logger=get_json_logger(config.logging_level), dt=dt)
 

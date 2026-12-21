@@ -11,7 +11,7 @@ from utils.config import Config
 
 class GlobiInteractionsDownloadedFiles(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
-    globi_interactions_tsv_gz: bytes
+    globi_interactions_tsv_gz: bytes | Path
 
 
 class GlobiInteractionsTransformedFiles(BaseModel):

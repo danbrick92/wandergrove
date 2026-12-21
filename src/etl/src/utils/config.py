@@ -44,6 +44,8 @@ class Config(BaseSettings):
     hnp: HNPConfig = HNPConfig()
     sinas: SinasConfig = SinasConfig()
     globi_interactions: GlobiInteractionsConfig = GlobiInteractionsConfig()
+    
+    force_run: bool = False  # run even if local file exists
 
     # model_config = SettingsConfigDict(
     #     env_prefix="MYAPP_", # Looks for MYAPP_DEBUG in shell

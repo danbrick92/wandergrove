@@ -11,7 +11,7 @@ from utils.config import Config
 
 class SinasDownloadedFiles(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
-    sinas_main_csv: bytes
+    sinas_main_csv: bytes | Path
 
 
 class SinasTransformedFiles(BaseModel):
