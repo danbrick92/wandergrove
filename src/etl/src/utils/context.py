@@ -1,7 +1,7 @@
 from datetime import datetime, UTC
 from logging import Logger
 from pydantic.dataclasses import dataclass
-from utils.config import Config
+from config.config import Config
 from logs.json_logger import get_json_logger
 
 

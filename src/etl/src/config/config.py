@@ -1,0 +1,21 @@
+import logging
+from pathlib import Path
+from pydantic_settings import BaseSettings
+
+# from hnp.hnp_config import HNPConfig
+from config.database_config import DatabaseConfig
+from sinas.sinas_config import SinasConfig
+from globi_interactions.globi_interactions_config import GlobiInteractionsConfig
+
+
+class Config(BaseSettings):
+    datetime_fmt: str = "%Y%m%dT%H%M%S"
+    logging_level: int = logging.INFO
+    data_path: Path = Path("/", "Users", "danielbrickner", "data")
+    raw_data_path: Path = data_path.joinpath("raw")
+    db: DatabaseConfig = DatabaseConfig()
+    # hnp: HNPConfig = HNPConfig()
+    sinas: SinasConfig = SinasConfig(raw_data_path)
+    globi_interactions: GlobiInteractionsConfig = GlobiInteractionsConfig(raw_data_path)
+    
+    force_run: bool = False  # run even if local file exists

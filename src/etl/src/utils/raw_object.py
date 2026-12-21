@@ -1,18 +1,22 @@
 from pathlib import Path
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
 class RawObject:
     url: str
     filename: str
+    path: Path
     timeout: float = 10.0
     mode: str = "wb"
-    path: Path = field(init=False)
 
-    def set_path(self, raw_data_path: Path, source_name: str, dt_str: str) -> None:
-        self.path = raw_data_path.joinpath(source_name, dt_str, self.filename)
+    @staticmethod
+    def get_path(raw_data_path: Path, source_name: str, filename: str) -> Path:
+        return raw_data_path.joinpath(source_name, filename)
 
-    def mkdir_download_parent_path(self, path: Path) -> None:
-        parent = path.parent
+    def exists(self) -> bool:
+        return self.path.exists() and self.path.is_file()
+
+    def mkdir_parent_path(self) -> None:
+        parent = self.path.parent
         parent.mkdir(parents=True, exist_ok=True)
