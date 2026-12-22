@@ -1,23 +1,24 @@
+from pathlib import Path
 from utils.base_handler import BaseHandler
 from utils.raw_object import RawObject
 from typing import Any, Type
 from downloaders.base_downloader import BaseDownloader
 from utils.reflection import get_class_fqcn
 from pydantic import BaseModel
-import sys
 
 
 class DownloadHandler(BaseHandler):
     async def run_handler(self, downloader_fqcn: str, raw_objects: dict[str, RawObject], files_model_fqcn: str) -> Any:
         if not self._should_download(raw_objects):
             self.log(
-                "All files already downloaded locally", 
+                "All files already downloaded locally.", 
                 details={"files": [f.path for f in raw_objects.values()]})
-            sys.exit(0)
+            files: dict[str, bytes | Path] = {k: v.path for k, v in raw_objects.items()}
 
-        exit()
-        downloader = self._load_downloader(downloader_fqcn)
-        files = await downloader.download(raw_objects=raw_objects)
+        else:
+            downloader = self._load_downloader(downloader_fqcn)
+            files = await downloader.download(raw_objects=raw_objects)
+
         model_cls = self._load_files_model(files_model_fqcn)
         return model_cls(**files)
 
@@ -37,6 +38,5 @@ class DownloadHandler(BaseHandler):
     def _should_download(self, raw_objects: dict[str, RawObject]) -> bool:
         for k, v in raw_objects.items():
             if not v.path.exists() or not v.path.is_file():
-                print(v)
                 return True
         return False

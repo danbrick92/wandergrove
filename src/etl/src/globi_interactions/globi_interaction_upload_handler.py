@@ -6,7 +6,6 @@ class GlobiInteractionsUploadHandler(BaseHandler):
     async def run_handler(self, params: GlobiInteractionsTransformedFiles) -> None:
         table = self.config.globi_interactions.sql_table_name
         self.log(f"Uploading: {len(params.globi_interactions_tsv_gz)} rows to {table}")
-        exit()
         
         rename_map = {
             name: field.alias

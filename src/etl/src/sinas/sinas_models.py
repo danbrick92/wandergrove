@@ -1,12 +1,11 @@
 from typing import Literal
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict
-from patito import Model, Field    # type: ignore
+from patito import Field    # type: ignore
 import polars as pl
 from validations.polars import validate_no_blank_strings
-from utils.ddl_generator import model_to_ddl
-from sinas.sinas_config import SinasConfig
 from config.config import Config
+from utils.base_dataframe_model import BaseDataframeModel
 
 
 class SinasDownloadedFiles(BaseModel):
@@ -19,7 +18,7 @@ class SinasTransformedFiles(BaseModel):
     sinas_main_csv: pl.DataFrame
 
 
-class SinasModel(Model):
+class SinasModel(BaseDataframeModel):
     location: str
     locationID: int = Field(alias="location_id")
     taxon: str
@@ -36,17 +35,8 @@ class SinasModel(Model):
     bibliographicCitation: str = Field(alias="bibliographic_citation")
 
     @staticmethod
-    def generate_sql_create_table(config: SinasConfig) -> str:
-        return model_to_ddl(SinasModel, config.sql_table_name)
-
-    ###################################################################################################
-    # Validations
-    ###################################################################################################
-    @staticmethod
     def post_validate(df: pl.DataFrame) -> None:
         validate_no_blank_strings(df, "location")
-
-        # TODO: Add more validations
 
 
 if __name__ == "__main__":

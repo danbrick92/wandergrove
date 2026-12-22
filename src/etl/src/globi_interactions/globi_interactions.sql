@@ -1,4 +1,4 @@
-CREATE TABLE public.globi_interactions (
+CREATE TABLE globi_interactions (
     source_taxon_id TEXT NOT NULL,
     source_taxon_ids TEXT,
     source_taxon_name TEXT NOT NULL,

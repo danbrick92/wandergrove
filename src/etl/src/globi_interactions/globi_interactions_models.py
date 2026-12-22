@@ -1,12 +1,11 @@
 from typing import Optional
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict
-from patito import Model, Field  # type: ignore
+from patito import Field  # type: ignore
 import polars as pl
 from validations.polars import validate_no_blank_strings
-from utils.ddl_generator import model_to_ddl
-from globi_interactions.globi_interactions_config import GlobiInteractionsConfig
 from config.config import Config
+from utils.base_dataframe_model import BaseDataframeModel
 
 
 class GlobiInteractionsDownloadedFiles(BaseModel):
@@ -19,7 +18,7 @@ class GlobiInteractionsTransformedFiles(BaseModel):
     globi_interactions_tsv_gz: pl.DataFrame
 
 
-class GlobiInteractionsModel(Model):
+class GlobiInteractionsModel(BaseDataframeModel):
     sourceTaxonId: str = Field(None, alias="source_taxon_id")
     sourceTaxonIds: Optional[str] = Field(None, alias="source_taxon_ids")
     sourceTaxonName: str = Field(None, alias="source_taxon_name")
@@ -115,17 +114,8 @@ class GlobiInteractionsModel(Model):
 
 
     @staticmethod
-    def generate_sql_create_table(config: GlobiInteractionsConfig) -> str:
-        return model_to_ddl(GlobiInteractionsModel, config.sql_table_name)
-
-    ###################################################################################################
-    # Validations
-    ###################################################################################################
-    @staticmethod
     def post_validate(df: pl.DataFrame) -> None:
-        validate_no_blank_strings(df, "location")
-
-        # TODO: Add more validations
+        validate_no_blank_strings(df, "sourceTaxonId")
 
 
 if __name__ == "__main__":
