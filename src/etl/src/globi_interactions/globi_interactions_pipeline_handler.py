@@ -11,7 +11,7 @@ class GlobiInteractionsPipelineHandler(BaseHandler):
         uploader = GlobiInteractionsUploadHandler(self.context)
 
         downloaded_files = await downloader.run_handler(
-            downloader_fqcn="downloaders.stream_write_downloader.StreamWriteDownloader",
+            downloader_fqcn="downloaders.zenodo_downloader.ZenodoDownloader",
             raw_objects=self.config.globi_interactions.raw_objects,
             files_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsDownloadedFiles"
         )

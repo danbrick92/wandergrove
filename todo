@@ -1,15 +1,13 @@
-1) Test streaming and download flag
-  
-2) Lot of code duplication -> only thing I customized for single file tabular handler was the config and the models.
+1) Lot of code duplication -> only thing I customized for single file tabular handler was the config and the models.
 
-3) GloBi - finish and run
+2) GloBi - finish and run
 
-4) Update transform and upload functions to later support streaming - lazy load the file and transform as it gets processed
+3) Update transform and upload functions to later support streaming - lazy load the file and transform as it gets processed
 
-5) How to track schema changes over time and versioning?
+4) How to track schema changes over time and versioning?
 
-6) Consider landing schema and then an operational schema - or use s3 for raw landing and the operational as the db.
+5) Consider landing schema and then an operational schema - or use s3 for raw landing and the operational as the db.
 
-7) Running on a schedule - each source should be set according to its own update frequency. EventBridge + Lambda should be plenty for these
+6) Running on a schedule - each source should be set according to its own update frequency. EventBridge + Lambda should be plenty for these
 
-8) Checking the data source to see if there was an update or not - if can't check on website may need to record hashes and compare against those.
+7) Checking the data source to see if there was an update or not - if can't check on website may need to record hashes and compare against those.

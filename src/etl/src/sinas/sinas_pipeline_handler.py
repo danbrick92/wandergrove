@@ -11,9 +11,10 @@ class SinasPipelineHandler(BaseHandler):
         uploader = SinasUploadHandler(self.context)
 
         downloaded_files = await downloader.run_handler(
-            downloader_fqcn="downloaders.stream_write_downloader.StreamWriteDownloader",
+            downloader_fqcn="downloaders.zenodo_downloader.ZenodoDownloader",
             raw_objects=self.config.sinas.raw_objects,
             files_model_fqcn="sinas.sinas_models.SinasDownloadedFiles"
         )
+        exit()
         transformed_files = await transformer.run_handler(downloaded_files)
         await uploader.run_handler(transformed_files)

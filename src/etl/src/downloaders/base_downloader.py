@@ -6,7 +6,10 @@ from utils.context_constructor import ContextConstructor
 
 class BaseDownloader(ContextConstructor, ABC):
     async def download(self, raw_objects: dict[str, RawObject]) -> dict[str, bytes | Path]:
-        self.log("Downloading objects", details={"raw_objects": raw_objects})
+        self.log(
+            "Downloading objects",
+            details={"raw_objects": raw_objects}
+        )
         downloads: dict[str, bytes | Path] = {}
         
         for name, download in raw_objects.items():

@@ -1,14 +1,14 @@
 from pathlib import Path
-from dataclasses import dataclass
+from pydantic import BaseModel, Field
 
 
-@dataclass
-class RawObject:
+class RawObject(BaseModel):
     url: str
     filename: str
     path: Path
     timeout: float = 10.0
     mode: str = "wb"
+    metadata: dict = Field(default_factory=dict)
 
     @staticmethod
     def get_path(raw_data_path: Path, source_name: str, filename: str) -> Path:

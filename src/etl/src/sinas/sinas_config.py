@@ -14,7 +14,10 @@ class SinasConfig(DataSourceConfig):
                 filename="SInAS_3.2.csv",
                 timeout=20.0,
                 mode="wb",
-                path=RawObject.get_path(raw_data_path, self.get_source_name(), "SInAS_3.2.csv")
+                path=RawObject.get_path(raw_data_path, self.get_source_name(), "SInAS_3.2.csv"),
+                metadata={
+                    "update_frequency": "102 days - varies widely"
+                }
             )
         }
 

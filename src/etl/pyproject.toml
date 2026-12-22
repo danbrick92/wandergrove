@@ -17,6 +17,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.13.3",
     "pydantic-settings>=2.14.0",
+    "zenodo-get>=3.2.0",
 ]
 
 [dependency-groups]

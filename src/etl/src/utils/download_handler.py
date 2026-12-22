@@ -15,6 +15,7 @@ class DownloadHandler(BaseHandler):
                 details={"files": [f.path for f in raw_objects.values()]})
             sys.exit(0)
 
+        exit()
         downloader = self._load_downloader(downloader_fqcn)
         files = await downloader.download(raw_objects=raw_objects)
         model_cls = self._load_files_model(files_model_fqcn)
@@ -35,6 +36,7 @@ class DownloadHandler(BaseHandler):
 
     def _should_download(self, raw_objects: dict[str, RawObject]) -> bool:
         for k, v in raw_objects.items():
-            if not v.exists():
+            if not v.path.exists() or not v.path.is_file():
+                print(v)
                 return True
         return False

@@ -6,7 +6,7 @@ import polars as pl
 from validations.polars import validate_no_blank_strings
 from utils.ddl_generator import model_to_ddl
 from globi_interactions.globi_interactions_config import GlobiInteractionsConfig
-from utils.config import Config
+from config.config import Config
 
 
 class GlobiInteractionsDownloadedFiles(BaseModel):
