@@ -13,5 +13,5 @@ class StreamWriteDownloader(BaseDownloader):
                 async with aiofiles.open(raw_obj.path, mode=raw_obj.mode) as f:
                     async for chunk in response.aiter_bytes(chunk_size=64 * 1024):
                         await f.write(chunk)
-        
+
         return raw_obj.path

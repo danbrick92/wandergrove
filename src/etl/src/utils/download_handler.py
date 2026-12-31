@@ -10,9 +10,7 @@ from pydantic import BaseModel
 class DownloadHandler(BaseHandler):
     async def run_handler(self, downloader_fqcn: str, raw_objects: dict[str, RawObject], files_model_fqcn: str) -> Any:
         if not self._should_download(raw_objects):
-            self.log(
-                "All files already downloaded locally.", 
-                details={"files": [f.path for f in raw_objects.values()]})
+            self.log("All files already downloaded locally.", details={"files": [f.path for f in raw_objects.values()]})
             files: dict[str, bytes | Path] = {k: v.path for k, v in raw_objects.items()}
 
         else:
@@ -20,6 +18,7 @@ class DownloadHandler(BaseHandler):
             files = await downloader.download(raw_objects=raw_objects)
 
         model_cls = self._load_files_model(files_model_fqcn)
+        print(files)
         return model_cls(**files)
 
     def _load_downloader(self, downloader_fqcn: str) -> BaseDownloader:

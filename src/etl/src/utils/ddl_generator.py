@@ -39,10 +39,7 @@ def is_unique(field_info: object) -> bool:
     extra = getattr(field_info, "json_schema_extra", None)
     if isinstance(extra, dict) and extra.get("unique"):
         return True
-    return any(
-        getattr(meta, "unique", False)
-        for meta in getattr(field_info, "metadata", ())
-    )
+    return any(getattr(meta, "unique", False) for meta in getattr(field_info, "metadata", ()))
 
 
 def polars_dtype_to_sql(dtype: pl.DataType) -> str:
@@ -56,7 +53,7 @@ def polars_dtype_to_sql(dtype: pl.DataType) -> str:
         return f"{polars_dtype_to_sql(dtype.inner)}[]"  # type: ignore
     if isinstance(dtype, pl.Array):
         return f"{polars_dtype_to_sql(dtype.inner)}[{dtype.size}]"  # type: ignore
-    return POLARS_TO_SQL.get(dtype, POLARS_TO_SQL.get(dtype.base_type(), "TEXT"))  # type: ignore 
+    return POLARS_TO_SQL.get(dtype, POLARS_TO_SQL.get(dtype.base_type(), "TEXT"))  # type: ignore
 
 
 def model_to_ddl(model: type[pt.Model], table_name: str) -> str:

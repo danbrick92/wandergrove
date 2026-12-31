@@ -9,20 +9,15 @@ from utils.reflection import get_class_fqcn
 
 class SingleDataframeTransformHandler(BaseHandler):
     async def run_handler(
-        self, 
-        params: BaseModel,
-        dataframe_model_fqcn: str,
-        filename: str,
-        separator: str,
-        transformed_model_fqcn: str
+        self, params: BaseModel, dataframe_model_fqcn: str, filename: str, separator: str, transformed_model_fqcn: str
     ) -> BaseModel:
         self.log("Loading dataframe into memory", details={"filename": filename})
         df = self._load_df(getattr(params, filename), separator)
         df_model = self._load_dataframe_model_fqcn(dataframe_model_fqcn)
-        
+
         self.log("Validating dataframe against single schema", details={"schema": dataframe_model_fqcn})
         self._validate(df, df_model)
-        
+
         self.log("Setting up transformed model", details={"transformed_model": transformed_model_fqcn})
         model_cls = self._load_transformed_model_fqcn(transformed_model_fqcn)
         return model_cls(**{filename: df})

@@ -14,10 +14,7 @@ def parse_args() -> dict[str, Any]:
     return vars(parsed_args)
 
 
-async def handle(
-    handler_fqcn: str,
-    force_run: bool = False
-) -> None:
+async def handle(handler_fqcn: str, force_run: bool = False) -> None:
     context = Context.bootstrap(force_run)
     handler_cls = get_class_fqcn(handler_fqcn, as_instance=False)
 

@@ -41,7 +41,7 @@ class JsonLoggingMixin:
         """Serialize the payload. A logger must never raise into its caller."""
         try:
             return json.dumps(payload, default=JsonLoggingMixin._json_default)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             # Last resort: degrade to repr rather than losing the log line entirely.
             fallback = {
                 "message": payload.get("message"),

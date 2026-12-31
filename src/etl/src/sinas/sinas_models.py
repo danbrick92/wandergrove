@@ -1,7 +1,7 @@
 from typing import Literal
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict
-from patito import Field    # type: ignore
+from patito import Field  # type: ignore
 import polars as pl
 from validations.polars import validate_no_blank_strings
 from config.config import Config
@@ -43,6 +43,6 @@ if __name__ == "__main__":
     config = Config()
     sql = SinasModel.generate_sql_create_table(config.sinas)
     path = Path(__file__).parents[0].joinpath("sinas.sql")
-    with open(path, 'w', encoding='utf-8') as file:
+    with open(path, "w", encoding="utf-8") as file:
         file.write(sql)
         print(f"Wrote {path}")

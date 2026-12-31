@@ -11,28 +11,23 @@ class DataSourceConfig(ABC):
         self.sql_schema = self.get_sql_schema()
         self.sql_table_name = self.get_sql_table_name()
         self.sql_path = self.get_sql_path()
-        
+
         self.citation = self.get_citation()
-    
-    @abstractmethod
-    def get_source_name(self) -> str:
-        ...
 
     @abstractmethod
-    def get_raw_objects(self, raw_data_path: Path) -> dict[str, RawObject]:
-        ...
+    def get_source_name(self) -> str: ...
 
     @abstractmethod
-    def get_sql_schema(self) -> str:
-        ...
+    def get_raw_objects(self, raw_data_path: Path) -> dict[str, RawObject]: ...
 
     @abstractmethod
-    def get_sql_table_name(self) -> str:
-        ...
+    def get_sql_schema(self) -> str: ...
 
     @abstractmethod
-    def get_citation(self) -> str:
-        ...
+    def get_sql_table_name(self) -> str: ...
+
+    @abstractmethod
+    def get_citation(self) -> str: ...
 
     def get_sql_path(self) -> str:
         return f"{self.sql_schema}.{self.sql_table_name}"

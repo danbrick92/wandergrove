@@ -1,8 +1,9 @@
 {
-  "python.defaultInterpreterPath": "${workspaceFolder}/src/etl/venv/bin/python",
+  "python.defaultInterpreterPath": "${workspaceFolder}/src/etl/.venv/bin/python",
   "python.analysis.extraPaths": [
     "${workspaceFolder}/src/etl/src"
   ], 
   "python.envFile": "${workspaceFolder}/src/etl/.env",
-  "python.terminal.useEnvFile": true
+  "python.terminal.useEnvFile": true,
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

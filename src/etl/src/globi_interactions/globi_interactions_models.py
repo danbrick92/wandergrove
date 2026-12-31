@@ -108,10 +108,9 @@ class GlobiInteractionsModel(BaseDataframeModel):
     referenceUrl: Optional[str] = Field(None, alias="reference_url")
     sourceCitation: str = Field(None, alias="source_citation")
     sourceNamespace: str = Field(None, alias="source_namespace")
-    sourceArchiveURI:str = Field(None, alias="source_archive_uri")
+    sourceArchiveURI: str = Field(None, alias="source_archive_uri")
     sourceDOI: Optional[str] = Field(None, alias="source_doi")
     sourceLastSeenAtUnixEpoch: str = Field(None, alias="source_last_seen_at_unix_epoch")
-
 
     @staticmethod
     def post_validate(df: pl.DataFrame) -> None:
@@ -122,6 +121,6 @@ if __name__ == "__main__":
     config = Config()
     sql = GlobiInteractionsModel.generate_sql_create_table(config.globi_interactions)
     path = Path(__file__).parents[0].joinpath("globi_interactions.sql")
-    with open(path, 'w', encoding='utf-8') as file:
+    with open(path, "w", encoding="utf-8") as file:
         file.write(sql)
         print(f"Wrote {path}")

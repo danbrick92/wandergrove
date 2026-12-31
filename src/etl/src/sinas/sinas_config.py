@@ -15,15 +15,13 @@ class SinasConfig(DataSourceConfig):
                 timeout=20.0,
                 mode="wb",
                 path=RawObject.get_path(raw_data_path, self.get_source_name(), "SInAS_3.2.csv"),
-                metadata={
-                    "update_frequency": "102 days - varies widely"
-                }
+                metadata={"update_frequency": "102 days - varies widely"},
             )
         }
 
     def get_sql_schema(self) -> str:
         return "public"
-        
+
     def get_sql_table_name(self) -> str:
         return "sinas"
 

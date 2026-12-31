@@ -15,15 +15,13 @@ class GlobiInteractionsConfig(DataSourceConfig):
                 timeout=300.0,
                 mode="wb",
                 path=RawObject.get_path(raw_data_path, self.get_source_name(), "interactions.tsv.gz"),
-                metadata={
-                    "update_frequency": "205 days - varies widely"
-                }
+                metadata={"update_frequency": "205 days - varies widely"},
             )
         }
 
     def get_sql_schema(self) -> str:
         return "public"
-        
+
     def get_sql_table_name(self) -> str:
         return "globi_interactions"
 

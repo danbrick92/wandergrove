@@ -19,12 +19,9 @@ class DatabaseConfig(BaseSettings):
     host: str = "localhost"
     port: int = 5432
     database: str = "wandergrove"
-    
+
     pool_size: int = 20
 
     @computed_field
     def url(self) -> str:
-        return (
-            f"postgresql://{self.user}:{self.password.get_secret_value()}"
-            f"@{self.host}:{self.port}/{self.database}"
-        )
+        return f"postgresql://{self.user}:{self.password.get_secret_value()}@{self.host}:{self.port}/{self.database}"

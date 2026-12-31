@@ -11,12 +11,16 @@ dependencies = [
     "adbc-driver-postgresql>=1.13.0",
     "aiofiles>=25.1.0",
     "bs4>=0.0.2",
+    "geopandas>=1.2.1",
     "httpx>=0.28.1",
     "patito>=0.8.6",
     "polars>=1.40.1",
     "pyarrow>=26.0.1",
     "pydantic>=2.13.3",
     "pydantic-settings>=2.14.0",
+    "pyogrio>=0.13.0",
+    "pyshp>=3.2.1",
+    "shapely>=2.2.0",
     "zenodo-get>=3.2.0",
 ]
 
@@ -30,6 +34,9 @@ dev = [
 
 [tool.ruff]
 line-length = 120
+
+[tool.uv]
+no-binary = ["pyogrio"]
 
 [tool.mypy]
 python_version = "3.14"
@@ -56,4 +63,6 @@ test = "pytest -s -vv"
 # Run handlers
 sinas = "python -m handler --handler_fqcn sinas.sinas_pipeline_handler.SinasPipelineHandler"
 globi-interactions = "python -m handler --handler_fqcn globi_interactions.globi_interactions_pipeline_handler.GlobiInteractionsPipelineHandler"
-hnp-download = "python -m handler --handler_fqcn hnp.hnp_download_handler.HnpDownloadHandler"
+natural-earth-physical = "python -m handler --handler_fqcn natural_earth_physical.natural_earth_physical_pipeline_handler.NaturalEarthPhysicalPipelineHandler"
+
+# hnp-download = "python -m handler --handler_fqcn hnp.hnp_download_handler.HnpDownloadHandler"

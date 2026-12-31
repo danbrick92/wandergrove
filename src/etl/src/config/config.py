@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings
 from config.database_config import DatabaseConfig
 from sinas.sinas_config import SinasConfig
 from globi_interactions.globi_interactions_config import GlobiInteractionsConfig
-
+from natural_earth_physical.natural_earth_physical_config import NaturalEarthPhysicalConfig
 
 class Config(BaseSettings):
     datetime_fmt: str = "%Y%m%dT%H%M%S"
@@ -17,5 +17,6 @@ class Config(BaseSettings):
     # hnp: HNPConfig = HNPConfig()
     sinas: SinasConfig = SinasConfig(raw_data_path)
     globi_interactions: GlobiInteractionsConfig = GlobiInteractionsConfig(raw_data_path)
-    
+    natural_earth_physical: NaturalEarthPhysicalConfig = NaturalEarthPhysicalConfig(raw_data_path)
+
     force_run: bool = False  # run even if local file exists

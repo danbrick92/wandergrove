@@ -16,14 +16,14 @@ class GlobiInteractionsPipelineHandler(BaseHandler):
         downloaded_files = await downloader.run_handler(
             downloader_fqcn="downloaders.zenodo_downloader.ZenodoDownloader",
             raw_objects=self.config.globi_interactions.raw_objects,
-            files_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsDownloadedFiles"
+            files_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsDownloadedFiles",
         )
         transformed_files_raw = await transformer.run_handler(
             params=downloaded_files,
             dataframe_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsModel",
             filename=list(self.config.globi_interactions.raw_objects.keys())[0],
             separator="\t",
-            transformed_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsTransformedFiles"
+            transformed_model_fqcn="globi_interactions.globi_interactions_models.GlobiInteractionsTransformedFiles",
         )
         transformed_files = cast(GlobiInteractionsTransformedFiles, transformed_files_raw)
         await uploader.run_handler(transformed_files)
